@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WedDecor - Wedding Decoration Planner</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff7fa;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #e91e63, #f8bbd0);
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            color: #d81b60;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 15px;
+            background: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #e91e63;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #c2185b;
+        }
+
+        #result {
+            display: none;
+        }
+
+        .result-box {
+            background: #fff0f5;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 15px;
+        }
+
+        .result-box h3 {
+            color: #c2185b;
+            margin-bottom: 10px;
+        }
+
+        .result-box ul {
+            padding-left: 20px;
+            line-height: 1.8;
+        }
+
+        .budget {
+            background: #fce4ec;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #f8bbd0;
+            color: #880e4f;
+            padding: 7px 12px;
+            border-radius: 20px;
+            margin: 4px;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #880e4f;
+            color: white;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 25px;
+            }
+
+            .container {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>💍 WedDecor</h1>
+    <p>Your Personalized Wedding Decoration Planner</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>✨ Create Your Decoration Plan</h2>
+
+        <div class="form-group">
+            <label>Wedding Style</label>
+
+            <select id="style">
+                <option value="traditional">Traditional</option>
+                <option value="modern">Modern</option>
+                <option value="royal">Royal</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Color Theme</label>
+
+            <select id="color">
+                <option value="pinkwhite">Pink & White</option>
+                <option value="goldwhite">Gold & White</option>
+                <option value="redgold">Red & Gold</option>
+                <option value="greenwhite">Green & White</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Budget</label>
+
+            <select id="budget">
+                <option value="low">Low Budget</option>
+                <option value="medium">Medium Budget</option>
+                <option value="high">High Budget</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Venue</label>
+
+            <select id="venue">
+                <option value="outdoor">Outdoor</option>
+                <option value="indoor">Indoor</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Main Decoration Area</label>
+
+            <select id="area">
+                <option value="stage">Stage</option>
+                <option value="mandapam">Mandapam</option>
+                <option value="entrance">Entrance</option>
+                <option value="full">Full Venue</option>
+            </select>
+        </div>
+
+        <button onclick="generatePlan()">
+            Generate My Decoration Plan ✨
+        </button>
+
+    </div>
+
+
+    <div class="card" id="result">
+
+        <h2>🌸 Your Wedding Decoration Plan</h2>
+
+        <div id="summary"></div>
+
+        <div class="result-box">
+
+            <h3>🎀 Decoration Ideas</h3>
+
+            <ul id="ideas"></ul>
+
+        </div>
+
+        <div class="budget">
+
+            💰 Estimated Budget:
+            <span id="estimatedBudget"></span>
+
+        </div>
+
+        <div class="result-box">
+
+            <h3>🛍️ Required Decoration Items</h3>
+
+            <ul id="items"></ul>
+
+        </div>
+
+        <div class="result-box">
+
+            <h3>💡 Money Saving Tips</h3>
+
+            <ul id="tips"></ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer>
+    <p>© 2026 WedDecor | Wedding Decoration Planner</p>
+</footer>
+
+
+<script>
+
+function generatePlan() {
+
+    const style = document.getElementById("style").value;
+    const color = document.getElementById("color").value;
+    const budget = document.getElementById("budget").value;
+    const venue = document.getElementById("venue").value;
+    const area = document.getElementById("area").value;
+
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+
+
+    /* Summary */
+
+    const styleText =
+        style === "traditional" ? "Traditional" :
+        style === "modern" ? "Modern" : "Royal";
+
+    const colorText =
+        color === "pinkwhite" ? "Pink & White" :
+        color === "goldwhite" ? "Gold & White" :
+        color === "redgold" ? "Red & Gold" :
+        "Green & White";
+
+    const budgetText =
+        budget === "low" ? "Low Budget" :
+        budget === "medium" ? "Medium Budget" :
+        "High Budget";
+
+    const venueText =
+        venue === "outdoor" ? "Outdoor" : "Indoor";
+
+    const areaText =
+        area === "stage" ? "Stage" :
+        area === "mandapam" ? "Mandapam" :
+        area === "entrance" ? "Entrance" :
+        "Full Venue";
+
+
+    document.getElementById("summary").innerHTML = `
+        <span class="tag">${styleText}</span>
+        <span class="tag">${colorText}</span>
+        <span class="tag">${budgetText}</span>
+        <span class="tag">${venueText}</span>
+        <span class="tag">${areaText}</span>
+    `;
+
+
+    /* Decoration Ideas */
+
+    let ideas = [];
+
+
+    if (style === "traditional") {
+
+        ideas.push(
+            "Use traditional flower garlands for decoration.",
+            "Add simple fabric drapes around the decoration area.",
+            "Use traditional lamps for an elegant look."
+        );
+
+    }
+
+    if (style === "modern") {
+
+        ideas.push(
+            "Use simple geometric backdrop designs.",
+            "Add warm LED lights.",
+            "Use minimal floral decoration."
+        );
+
+    }
+
+    if (style === "royal") {
+
+        ideas.push(
+            "Use rich fabric drapes.",
+            "Add decorative golden elements.",
+            "Create a grand floral backdrop."
+        );
+
+    }
+
+
+    if (color === "pinkwhite") {
+
+        ideas.push(
+            "Combine pink and white flowers.",
+            "Use white fabric with pink floral highlights."
+        );
+
+    }
+
+    if (color === "goldwhite") {
+
+        ideas.push(
+            "Use white flowers with golden decorations.",
+            "Add warm golden lighting."
+        );
+
+    }
+
+    if (color === "redgold") {
+
+        ideas.push(
+            "Use red flowers with golden elements.",
+            "Add red and gold fabric decorations."
+        );
+
+    }
+
+    if (color === "greenwhite") {
+
+        ideas.push(
+            "Use white flowers with green leaves.",
+            "Add natural greenery around the venue."
+        );
+
+    }
+
+
+    if (venue === "outdoor") {
+
+        ideas.push(
+            "Use fairy lights for the outdoor area.",
+            "Keep a simple weather-friendly decoration setup."
+        );
+
+    } else {
+
+        ideas.push(
+            "Use ceiling decorations and indoor lighting.",
+            "Create a clean backdrop for photographs."
+        );
+
+    }
+
+
+    if (area === "stage") {
+
+        ideas.push(
+            "Create a simple floral stage backdrop.",
+            "Add decorative seating in the center."
+        );
+
+    }
+
+    if (area === "mandapam") {
+
+        ideas.push(
+            "Decorate the mandapam pillars with flower strings.",
+            "Use flowers around the mandapam roof."
+        );
+
+    }
+
+    if (area === "entrance") {
+
+        ideas.push(
+            "Create a floral entrance arch.",
+            "Add small decorative lights around the entrance."
+        );
+
+    }
+
+    if (area === "full") {
+
+        ideas.push(
+            "Decorate stage, entrance and seating area together.",
+            "Keep the same color theme throughout the venue."
+        );
+
+    }
+
+
+    document.getElementById("ideas").innerHTML =
+        ideas.map(item => `<li>${item}</li>`).join("");
+
+
+    /* Budget */
+
+    let estimatedBudget;
+
+    if (budget === "low") {
+        estimatedBudget = "₹15,000 – ₹30,000";
+    }
+
+    else if (budget === "medium") {
+        estimatedBudget = "₹30,000 – ₹70,000";
+    }
+
+    else {
+        estimatedBudget = "₹70,000+";
+    }
+
+    document.getElementById("estimatedBudget").innerText =
+        estimatedBudget;
+
+
+    /* Items */
+
+    const items = [
+        "Artificial flowers",
+        "Fabric drapes",
+        "Fairy lights",
+        "Flower garlands",
+        "Decorative ribbons",
+        "LED lamps",
+        "Backdrop material"
+    ];
+
+    document.getElementById("items").innerHTML =
+        items.map(item => `<li>${item}</li>`).join("");
+
+
+    /* Tips */
+
+    const tips = [
+        "Use artificial flowers instead of expensive fresh flowers.",
+        "Reuse decoration materials in multiple areas.",
+        "Choose simple fabric drapes.",
+        "Use LED/fairy lights instead of expensive lighting.",
+        "Buy or rent reusable decoration items."
+    ];
+
+    document.getElementById("tips").innerHTML =
+        tips.map(tip => `<li>${tip}</li>`).join("");
+
+
+    result.scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
